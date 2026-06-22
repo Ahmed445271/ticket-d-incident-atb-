@@ -1,0 +1,206 @@
+.register-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #a31c1c 0%, #6b0000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+
+  .register-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+
+    /* Header */
+    .register-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    .logo {
+  height: 60px;        // réduit la hauteur
+  width: auto;
+  margin-bottom: 10px;
+  mix-blend-mode: multiply;
+  }
+      h1 {
+        color: #a31c1c;
+        font-size: 1.4rem;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        color: #777;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Form groups */
+    .form-group {
+      margin-bottom: 1.2rem;
+
+      label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.4rem;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.65rem 1rem;
+        border: 1.5px solid #f5c6c6;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        background-color: #fff5f5;
+        color: #222;
+        outline: none;
+        box-sizing: border-box;
+        transition: border-color 0.2s;
+
+        &:focus {
+          border-color: #a31c1c;
+          background-color: #fff;
+        }
+
+        &.invalid {
+          border-color: #e53e3e;
+          background-color: #fff5f5;
+        }
+      }
+
+      .input-password {
+        position: relative;
+
+        input {
+          padding-right: 2.8rem;
+        }
+
+        .toggle-eye {
+          position: absolute;
+          right: 0.8rem;
+          top: 50%;
+          transform: translateY(-50%);
+          cursor: pointer;
+          font-size: 1rem;
+        }
+      }
+
+      .error {
+        display: block;
+        color: #e53e3e;
+        font-size: 0.78rem;
+        margin-top: 0.3rem;
+      }
+    }
+
+    /* Role selector */
+    .role-selector {
+      display: flex;
+      gap: 0.75rem;
+
+      .role-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.8rem 0.5rem;
+        border: 2px solid #f5c6c6;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: #fff5f5;
+        transition: all 0.2s ease;
+
+        .role-icon {
+          font-size: 1.5rem;
+        }
+
+        .role-label {
+          font-size: 0.82rem;
+          font-weight: 600;
+          color: #555;
+        }
+
+        &:hover {
+          border-color: #a31c1c;
+        }
+
+        &.selected {
+          border-color: #a31c1c;
+          background-color: #a31c1c;
+
+          .role-label {
+            color: #ffffff;
+          }
+        }
+      }
+    }
+
+    /* Alerts */
+    .alert-error {
+      background-color: #fff5f5;
+      border: 1px solid #e53e3e;
+      color: #c53030;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .alert-success {
+      background-color: #f0fff4;
+      border: 1px solid #38a169;
+      color: #276749;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Submit button */
+    .btn-submit {
+      width: 100%;
+      padding: 0.85rem;
+      background-color: #a31c1c;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      &:hover:not(:disabled) {
+        background-color: #6b0000;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+
+    /* Login link */
+    .login-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.88rem;
+      color: #666;
+
+      a {
+        color: #a31c1c;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}

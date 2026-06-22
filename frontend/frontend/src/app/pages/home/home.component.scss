@@ -1,0 +1,306 @@
+.home-container {
+  padding: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  
+  border-radius: 20px; /* Optionnel : arrondit les bords du conteneur */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Donne un effet de relief */
+}
+
+.welcome-section {
+  margin-bottom: 35px;
+
+  h1 {
+    font-size: 1.8rem;
+    color: #a31c1c;
+    font-weight: 700;
+  }
+
+  p {
+    margin-top: 8px;
+    font-size: 1rem;
+    color: #555;
+  }
+}
+
+.badge {
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+
+  &.admin      { background: #ffd5d5; color: #a31c1c; }
+  &.technicien { background: #d4edda; color: #155724; }
+  &.employe    { background: #e2e3e5; color: #383d41; }
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.action-card {
+  background: #a31c1c;
+  color: rgb(255, 255, 255);
+  border-radius: 16px;
+  padding: 30px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: auto;        /* annule tout width forcé */
+  grid-column: auto; 
+
+  &:hover {
+    transform: translateY(-4px);
+    background: #6b0000;
+  }
+
+  .icon {
+    font-size: 2.5rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+}
+
+.guide-container {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.guide-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem 1.8rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  &.definition {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: #fff0f0;
+    border-left: 5px solid #a31c1c;
+
+    .guide-icon { font-size: 2rem; margin-top: 0.2rem; }
+
+    h3 { color: #a31c1c; margin: 0 0 0.5rem 0; font-size: 1.05rem; }
+
+    p { color: #4a5568; margin: 0; line-height: 1.7; font-size: 0.95rem; }
+  }
+
+  .guide-step-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+
+    h3 { margin: 0; color: #a31c1c; font-size: 1.05rem; }
+  }
+
+  .step-number {
+    background: #a31c1c;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .guide-steps {
+    margin: 0 0 0.5rem 1.2rem;
+    color: #4a5568;
+    line-height: 1.8;
+    font-size: 0.95rem;
+
+    strong { color: #a31c1c; }
+  }
+}
+
+.status-badges {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+  margin-left: 1.5rem;
+
+  .badge {
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .badge-open     { background: #fff3e0; color: #e65100; }
+  .badge-progress { background: #e3f2fd; color: #1565c0; }
+  .badge-resolved { background: #e8f5e9; color: #2e7d32; }
+}
+
+/* Guide technicien */
+.guide-container {
+  margin-top: 2rem;
+  padding: 0 1rem;
+
+  .guide-section {
+    background-color: #fff0f0;
+    border-left: 4px solid #a31c1c;
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+
+    h3 {
+      color: #a31c1c;
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: #444;
+      margin-bottom: 1rem;
+    }
+
+    ol {
+      padding-left: 1.5rem;
+      color: #444;
+
+      li {
+        margin-bottom: 0.6rem;
+        line-height: 1.6;
+      }
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+
+      &.en-cours {
+        background-color: #fff3cd;
+        color: #856404;
+      }
+
+      &.resolu {
+        background-color: #d1f5e0;
+        color: #1a6b3a;
+      }
+    }
+  }
+}
+
+/* ===== Guide Admin & Technicien ===== */
+.guide-container {
+  margin-top: 2rem;
+  padding: 0 1rem;
+
+  .guide-section {
+    background-color: #fff0f0;
+    border-left: 4px solid #a31c1c;
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+
+    h2 {
+      color: #a31c1c;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    > p {
+      color: #555;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: #ffffff;
+      border: 1px solid #f5c6c6;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      transition: box-shadow 0.2s ease;
+
+      &:hover {
+        box-shadow: 0 4px 12px rgba(163, 28, 28, 0.12);
+      }
+
+      .step-number {
+        min-width: 36px;
+        height: 36px;
+        background-color: #a31c1c;
+        color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.95rem;
+        flex-shrink: 0;
+      }
+
+      .step-content {
+        h4 {
+          color: #a31c1c;
+          font-size: 0.95rem;
+          margin-bottom: 0.4rem;
+        }
+
+        p {
+          color: #555;
+          font-size: 0.85rem;
+          line-height: 1.6;
+          margin: 0;
+        }
+      }
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+
+      &.ouvert {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+      }
+
+      &.en-cours {
+        background-color: #fff3cd;
+        color: #856404;
+      }
+
+      &.resolu {
+        background-color: #d1f5e0;
+        color: #1a6b3a;
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+.page-container {
+  padding: 30px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-card {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+
+  h2 {
+    color: #1a3c6e;
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #444;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 11px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+
+    &:focus {
+      border-color: #1a3c6e;
+      outline: none;
+    }
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-save {
+  background: #1a3c6e;
+  color: white;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+
+  &:hover { background: #0d2444; }
+}
+
+.btn-cancel {
+  background: #6c757d;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+
+  &:hover { background: #5a6268; }
+}

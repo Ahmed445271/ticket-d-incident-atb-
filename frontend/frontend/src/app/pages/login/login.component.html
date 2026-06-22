@@ -1,0 +1,21 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <img src="assets/logo-ATB.png" alt="ATB" class="logo" onerror="this.style.display='none'">
+      <h2>ATB — Gestion des Tickets d'incidents</h2>
+      <p>Connectez-vous à votre espace</p>
+    </div>
+    <div *ngIf="error" class="alert-error">{{ error }}</div>
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="credentials.email" name="email" placeholder="Taper votre email ici merci" required>
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" [(ngModel)]="credentials.password" name="password" placeholder="Taper votre mot de passe ici merci" required>
+      </div>
+      <button type="submit" class="btn-login">Se connecter</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+<div class="register-wrapper">
+  <div class="register-card">
+
+    <!-- Header -->
+    <div class="register-header">
+      <img src="assets/logo-ATB.png" alt="ATB" class="logo" onerror="this.style.display='none'">
+      <h1>ATB — Gestion des Tickets<br />d'incidents</h1>
+      <p>Créer un nouveau compte</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+     <div class="form-group">
+  <label for="fullname">Fullname</label>
+  <input
+    id="fullname"
+    type="text"
+    formControlName="fullname"
+    placeholder="Taper le nom complet merci"
+    [class.invalid]="isInvalid('fullname')"
+  />
+ <span class="error"
+      *ngIf="registerForm.get('fullname')?.touched && registerForm.get('fullname')?.errors?.['pattern']">
+  Le nom complet doit contenir uniquement des lettres
+</span>
+</div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Taper email merci"
+          [class.invalid]="isInvalid('email')"
+        />
+        <span class="error" *ngIf="isInvalid('email')">
+          Email invalide
+        </span>
+      </div>
+
+      <!-- Mot de passe -->
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <div class="input-password">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Minimum 6 caractères"
+            [class.invalid]="isInvalid('password')"
+          />
+          <span class="toggle-eye" (click)="showPassword = !showPassword">
+            {{ showPassword ? '' : '' }}
+          </span>
+        </div>
+        <span class="error" *ngIf="isInvalid('password')">
+          Minimum 6 caractères requis
+        </span>
+      </div>
+
+      <!-- Rôle -->
+      <div class="form-group">
+        <label>Rôle</label>
+        <div class="role-selector">
+          
+          <div
+            class="role-card"
+            [class.selected]="registerForm.get('role')?.value === 'technicien'"
+            (click)="selectRole('technicien')"
+          >
+            <span class="role-icon"></span>
+            <span class="role-label">Technicien</span>
+          </div>
+          <div
+            class="role-card"
+            [class.selected]="registerForm.get('role')?.value === 'employe'"
+            (click)="selectRole('employe')"
+          >
+            <span class="role-icon"></span>
+            <span class="role-label">Employé</span>
+          </div>
+        </div>
+        <span class="error" *ngIf="isInvalid('role')">
+          Veuillez sélectionner un rôle
+        </span>
+      </div>
+
+      <!-- Message erreur global -->
+      <div class="alert-error" *ngIf="errorMessage">
+         {{ errorMessage }}
+      </div>
+
+      <!-- Message succès -->
+      <div class="alert-success" *ngIf="successMessage">
+         {{ successMessage }}
+      </div>
+
+      <!-- Bouton Submit -->
+      <button type="submit" class="btn-submit" [disabled]="loading">
+        <span *ngIf="!loading">Créer le compte</span>
+        <span *ngIf="loading">Création en cours...</span>
+      </button>
+
+    </form>
+
+    <!-- Lien login -->
+    <div class="login-link">
+  <a routerLink="/home">Retour à l'accueil</a>
+</div>
+
+  </div>
+</div>

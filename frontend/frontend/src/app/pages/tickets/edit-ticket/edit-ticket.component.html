@@ -1,0 +1,91 @@
+<app-navbar></app-navbar>
+<div class="page-container">
+  <div class="form-card">
+    <h2>Modifier Ticket</h2>
+    <form (ngSubmit)="onSubmit(editForm)" #editForm="ngForm">
+
+      <!-- Titre -->
+      <div class="form-group">
+        <label>Titre</label>
+        <input
+          type="text"
+          [(ngModel)]="ticket.titre"
+          name="titre"
+          #titreModel="ngModel"
+          required
+          pattern="^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$"
+          [disabled]="user.role === 'technicien'"
+        />
+        <small class="text-danger"
+          *ngIf="titreModel.touched && titreModel.errors?.['pattern']"
+          style="color: red;">
+          Le titre doit contenir uniquement des lettres.
+        </small>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label>Description</label>
+        <textarea
+          [(ngModel)]="ticket.description"
+          name="description"
+          #descModel="ngModel"
+          rows="4"
+          required
+          pattern="^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$"
+          [disabled]="user.role === 'technicien'"
+        ></textarea>
+        <small class="text-danger"
+          *ngIf="descModel.touched && descModel.errors?.['pattern']"
+          style="color: red;">
+          La description doit contenir uniquement des lettres.
+        </small>
+      </div>
+
+      <!-- Priorité -->
+      <div class="form-group">
+        <label>Priorité</label>
+        <select [(ngModel)]="ticket.priorite" name="priorite"
+          [disabled]="user.role === 'technicien'">
+          <option value="basse">Baisse</option>
+          <option value="moyenne">Moyenne</option>
+          <option value="haute">Haute</option>
+        </select>
+      </div>
+
+      <!-- Statut seulement pour admin et technicien -->
+      <div class="form-group" *ngIf="user.role === 'admin' || user.role === 'technicien'">
+        <label>Statut</label>
+        <select [(ngModel)]="ticket.statut" name="statut">
+          <option value="ouvert">Ouvert</option>
+          <option value="en cours">En cours</option>
+          <option value="résolu">Résolu</option>
+          <option value="fermé">Fermé</option>
+        </select>
+      </div>
+
+      <!-- Assignation technicien seulement pour admin -->
+      <div class="form-group" *ngIf="user.role === 'admin'">
+        <label>Assigner à un technicien</label>
+        <select [(ngModel)]="ticket.assignedTo" name="assignedTo">
+          <option value="">-- Non assigné --</option>
+          <option *ngFor="let tech of techniciens" [value]="tech.user._id">
+            {{ tech.user.fullname }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Message informatif pour employé -->
+      <div class="info-box" *ngIf="user.role === 'employe'">
+        <p>!! Statut actuel : <strong>{{ ticket.statut }}</strong></p>
+        <p>Seul un technicien ou admin peut modifier le statut.</p>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-save">Enregistrer</button>
+        <a routerLink="/tickets" class="btn-cancel">Annuler</a>
+      </div>
+
+    </form>
+  </div>
+</div>

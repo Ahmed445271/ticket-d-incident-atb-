@@ -1,0 +1,32 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <img src="assets/logo-ATB.png" alt="ATB" class="nav-logo" onerror="this.style.display='none'">
+    ATB Tickets
+  </div>
+  <div class="nav-links">
+    <a routerLink="/">Accueil</a>
+    <a routerLink="/dashboard" *ngIf="user?.role === 'admin'">Dashboard</a>
+    <a routerLink="/tickets">Tickets</a>
+
+    <!-- Seulement Admin -->
+    <a routerLink="/techniciens" *ngIf="user?.role === 'admin'">
+      Techniciens
+    </a>
+
+    <!-- ✅ Bouton Prédiction uniquement admin -->
+    <a *ngIf="user?.role === 'admin'" (click)="showPrediction = true" style="cursor:pointer">
+      Consulter Prédiction
+    </a>
+
+    <button (click)="logout()" class="btn-logout">Déconnexion</button>
+  </div>
+</nav>
+
+<!-- ✅ Modal image prédiction -->
+<div class="modal-overlay" *ngIf="showPrediction" (click)="showPrediction = false">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h3>Prédiction des Tickets 2026</h3>
+    <img src="assets/prédiction xgboost 2026.png" alt="Prédiction" style="width:100%; border-radius:8px"/>
+    <button (click)="showPrediction = false" class="btn-close">Fermer</button>
+  </div>
+</div>

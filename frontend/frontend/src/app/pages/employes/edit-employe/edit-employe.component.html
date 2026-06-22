@@ -1,0 +1,36 @@
+<app-navbar></app-navbar>
+<div class="form-container">
+  <div class="form-header">
+    <h2>Modifier l'Employé</h2>
+    <button class="btn-back" routerLink="/employes">← Retour</button>
+  </div>
+
+  <div *ngIf="loadingData" class="loading">Chargement...</div>
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+  <form *ngIf="!loadingData" [formGroup]="form" (ngSubmit)="submit()">
+   <div class="form-group">
+  <label>Nom complet *</label>
+  <input formControlName="fullname" />
+  <span class="error-msg" 
+        *ngIf="form.get('fullname')?.errors?.['pattern'] && form.get('fullname')?.touched">
+    Le nom ne doit contenir que des lettres.
+  </span>
+</div>
+    <div class="form-group">
+      <label>Email *</label>
+      <input formControlName="email" type="email" />
+    </div>
+    <div class="form-group">
+      <label>Nouveau mot de passe <span class="optional">(laisser vide = inchangé)</span></label>
+      <input formControlName="password" type="password" placeholder="Nouveau mot de passe" />
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" routerLink="/employes">Annuler</button>
+      <button type="submit" class="btn-submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Sauvegarde...' : 'Sauvegarder' }}
+      </button>
+    </div>
+  </form>
+</div>

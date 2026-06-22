@@ -1,0 +1,65 @@
+<app-navbar></app-navbar>
+<div class="page-container">
+  <div class="form-card">
+    <h2> Nouveau Ticket</h2>
+    <form (ngSubmit)="onSubmit()">
+
+
+      <div class="form-group">
+  <label>Titre</label>
+  <input
+    type="text"
+    [(ngModel)]="ticket.titre"
+    name="titre"
+    #titreModel="ngModel"
+    required
+    pattern="^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$"
+  />
+
+  <small
+    class="error-msg"
+    *ngIf="titreModel.touched && titreModel.errors?.['pattern']"
+  style="color: red;">
+    Le titre doit contenir uniquement des lettres.
+  </small>
+</div>
+
+<div class="form-group">
+  <label>Description</label>
+  <input
+    type="text"
+    [(ngModel)]="ticket.description"
+    name="titre"
+    #descModel="ngModel"
+    required
+    pattern="^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$"
+  />
+
+  <small
+    class="error-msg"
+    *ngIf="titreModel.touched && titreModel.errors?.['pattern']"
+  style="color: red;">
+    La description doit contenir uniquement des lettres.
+  </small>
+</div>
+      
+
+
+      <div class="form-group">
+        <label>Priorité</label>
+        <select [(ngModel)]="ticket.priorite" name="priorite">
+          <option value="basse">Baisse</option>
+          <option value="moyenne">Moyenne</option>
+          <option value="haute">Haute</option>
+        </select>
+      </div>
+
+
+      <!-- Statut supprimé → toujours "ouvert" par défaut -->
+      <div class="form-actions">
+        <button type="submit" class="btn-save">Enregistrer</button>
+        <a routerLink="/tickets" class="btn-cancel">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>

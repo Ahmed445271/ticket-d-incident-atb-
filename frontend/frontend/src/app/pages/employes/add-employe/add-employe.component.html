@@ -1,0 +1,40 @@
+<app-navbar></app-navbar>
+<div class="form-container">
+  <div class="form-header">
+    <h2>Ajouter un Employé</h2>
+    <button class="btn-back" routerLink="/employes">← Retour</button>
+  </div>
+
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-group">
+      <label>Nom complet</label>
+      <input formControlName="fullname" placeholder="Taper le nom complet ici" />
+      <small *ngIf="form.get('fullname')?.errors?.['pattern'] && form.get('fullname')?.touched" class="error-text">
+    Le nom ne doit contenir que des lettres.
+  </small>
+    </div>
+
+
+    <div class="form-group">
+      <label>Email</label>
+      <input formControlName="email" type="email" placeholder="Taper email ici" />
+      <small *ngIf="form.get('email')?.errors?.['pattern'] && form.get('email')?.touched" class="error-text">
+    Format invalide (doit contenir &#64; et se terminer par .com).
+  </small>
+    </div>
+
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input formControlName="password" type="password" placeholder="Min. 6 caractères" />
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" routerLink="/employes">Annuler</button>
+      <button type="submit" class="btn-submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Ajout...' : 'Ajouter' }}
+      </button>
+    </div>
+  </form>
+</div>

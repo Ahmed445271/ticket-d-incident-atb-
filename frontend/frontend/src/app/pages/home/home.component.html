@@ -1,0 +1,238 @@
+<app-navbar></app-navbar>
+<div class="home-container">
+
+  <!-- Message de bienvenue -->
+  <div class="welcome-section">
+    <h1>Bienvenue, {{ user.fullname }} </h1>
+    <p>Rôle : <span class="badge" [ngClass]="user.role">{{ user.role }}</span></p>
+  </div>
+
+  <!-- ADMIN : voit tout -->
+  <div class="actions-grid" *ngIf="user.role === 'admin'">
+    <div class="action-card" routerLink="/tickets">
+      <div class="icon"></div>
+      <h3>Liste des Tickets</h3>
+      <p>Voir  et gérer tous les tickets d'incident</p>
+    </div>
+
+    <div class="action-card" routerLink="/techniciens">
+      <div class="icon"></div>
+      <h3>Liste Techniciens</h3>
+      <p>Gérer les techniciens</p>
+    </div>
+
+    <div class="action-card" routerLink="/dashboard">
+      <div class="icon"></div>
+      <h3>Dashboard</h3>
+      <p>Voir les statistiques dans l'application bi</p>
+    </div>
+  
+  <div class="action-card" routerLink="/employes">
+  <div class="icon"></div>
+  <h3>Liste Employés</h3>
+  <p>Gérer les employés de la banque</p>
+</div>
+</div>
+  <!-- ADMIN : Guide d'utilisation -->
+<div class="guide-container" *ngIf="user.role === 'admin'">
+  <div class="guide-section">
+    <h2> Guide d'administration — ATB Tickets</h2>
+    <p>
+      En tant qu'administrateur, vous avez un contrôle complet sur la
+      plateforme. Voici un aperçu de toutes vos fonctionnalités disponibles :
+    </p>
+
+    <div class="guide-steps">
+
+      <!-- Étape 1 -->
+      <div class="guide-step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h4> Gérer les techniciens</h4>
+          <p>
+            Accédez à la liste complète des techniciens enregistrés sur la
+            plateforme. Vous pouvez consulter leurs informations, modifier
+            leurs profils ou les supprimer si nécessaire.
+          </p>
+        </div>
+      </div>
+
+      
+      <div class="guide-step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h4> Gérer les tickets</h4>
+          <p>
+            Consultez la liste de tous les tickets soumis par les employés et par l'administrateur
+            Vous pouvez ajouter,modifier et supprimer des tickets et voir leur statut, leur priorité, et les détails de
+            chaque incident signalé.
+          </p>
+        </div>
+      </div>
+      <!-- Étape 5 -->
+      <div class="guide-step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h4> Assigner un ticket à un technicien</h4>
+          <p>
+            Depuis la liste des tickets, sélectionnez un ticket avec le statut
+            <span class="status-badge ouvert">Ouvert</span> et assignez-le à
+            un technicien disponible. Changer statut du ticket à
+            <span class="status-badge en-cours">En cours</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Étape 6 -->
+      <div class="guide-step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h4> Consulter les statistiques</h4>
+          <p>
+            Accédez au Dashboard de notre application BI pour visualiser les statistiques globales :
+            nombre de tickets par statut
+            (<span class="status-badge ouvert">Ouvert</span>,
+            <span class="status-badge en-cours">En cours</span>,
+            <span class="status-badge resolu">Résolu</span>),
+            performance des techniciens ( technicien qui respecte SLA et qui ne respecte pas SLA ), analyse 
+            des tickets et techniciens par priorité,catégorie,sous-catégorie et évolution des incidents dans
+            les deux années 2024 et 2025.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h4> Gérer les employés</h4>
+          <p>
+            Accédez à la liste complète des employés enregistrés sur la
+            plateforme. Vous pouvez consulter leurs informations, modifier
+            leurs profils ou les supprimer si nécessaire.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <h4> Consulter prédiction</h4>
+          <p>
+            Accédez à l'interface prédiction pour consulter les données historisé de 2024, 2025
+            et les prévisions pour l'année 2026 et voir le modèle xgboost et analyse la visualisation graphique des résultats de prédiction.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  <!-- TECHNICIEN : voit tickets assignés -->
+  <div class="actions-grid" *ngIf="user.role === 'technicien'">
+    <div class="action-card" routerLink="/tickets">
+      <div class="icon"></div>
+      <h3>Tickets Assignés</h3>
+      <p>Voir les tickets qui vous sont assignés</p>
+    </div>
+  </div>
+  <!-- TECHNICIEN : Guide d'utilisation -->
+<div class="guide-container" *ngIf="user.role === 'technicien'">
+  <div class="guide-section">
+    <h3> Comment traiter un ticket ?</h3>
+    <p>
+      En tant que technicien, voici les étapes à suivre pour prendre en charge
+      et résoudre un ticket :
+    </p>
+    <ol>
+      <li>
+        <strong>Consulter vos tickets assignés</strong> — Accédez à la section
+        <em>Tickets Assignés</em> pour voir tous les tickets qui vous ont été
+        attribués par l'administrateur.
+      </li>
+      <li>
+        <strong>Prendre en charge le ticket</strong> — Ouvrez le ticket
+        concerné, lisez la description du problème soumis par l'employé, puis
+        changez le statut à <span class="status-badge en-cours">En cours</span>
+        pour indiquer que vous travaillez dessus.
+      </li>
+      <li>
+        <strong>Résoudre le problème</strong> — Traitez l'incident selon vos
+        compétences techniques. Vous pouvez ajouter des commentaires ou notes
+        pour documenter vos actions.
+      </li>
+      <li>
+        <strong>Clôturer le ticket</strong> — Une fois le problème résolu,
+        changez le statut à
+        <span class="status-badge resolu">Résolu</span> pour notifier l'employé
+        et l'administrateur que le ticket est clôturé.
+      </li>
+    </ol>
+  </div>
+</div>
+
+  <!-- EMPLOYE : voit ses propres tickets -->
+  <div class="actions-grid" *ngIf="user.role === 'employe'">
+    <div class="action-card" routerLink="/tickets/add">
+      <div class="icon"></div>
+      <h3>Créer un Ticket</h3>
+      <p>Soumettre un nouvel incident</p>
+    </div>
+    <div class="action-card" routerLink="/tickets">
+      <div class="icon"></div>
+      <h3>Mes Tickets</h3>
+      <p>Voir l'état de vos tickets</p>
+    </div>
+  </div>
+<!-- GUIDE EMPLOYE -->
+    <div class="guide-container" *ngIf="user.role === 'employe'">
+
+      <!-- Définition -->
+      <div class="guide-section definition">
+        <div class="guide-icon"></div>
+        <div class="guide-content">
+          <h3>Qu'est-ce qu'un ticket d'incident ?</h3>
+          <p>
+            Un <strong>ticket d'incident</strong> est une demande officielle soumise au service technique
+            lorsque vous rencontrez un problème informatique (panne, dysfonctionnement, accès impossible, etc.).
+            Chaque ticket est enregistré, suivi et pris en charge par un technicien qualifié
+            jusqu'à sa résolution complète.
+          </p>
+        </div>
+      </div>
+
+      <!-- Étape 1 : Créer un ticket -->
+      <div class="guide-section">
+        <div class="guide-step-header">
+          <span class="step-number">1</span>
+          <h3>Comment créer un ticket ?</h3>
+        </div>
+        <ol class="guide-steps">
+          <li>Cliquez sur <strong>"Créer un Ticket"</strong> depuis cette page ou via le menu <strong>Tickets</strong>.</li>
+          <li>Remplissez le formulaire : saisissez un <strong>titre clair</strong> et une <strong>description détaillée</strong> de votre problème.</li>
+          <li>Cliquez sur <strong>"Soumettre"</strong>. Votre ticket sera enregistré et assigné automatiquement à un technicien disponible.</li>
+        </ol>
+      </div>
+
+      <!-- Étape 2 : Voir ses tickets -->
+      <div class="guide-section">
+        <div class="guide-step-header">
+          <span class="step-number">2</span>
+          <h3>Comment suivre mes tickets ?</h3>
+        </div>
+        <ol class="guide-steps">
+          <li>Cliquez sur <strong>"Mes Tickets"</strong> depuis cette page ou via le menu <strong>Tickets</strong>.</li>
+          <li>Consultez la liste de tous vos tickets avec leur statut mis à jour en temps réel.</li>
+        </ol>
+        <div class="status-badges">
+          <span class="badge badge-open"> Ouvert</span>
+          <span class="badge badge-progress"> En cours</span>
+          <span class="badge badge-resolved"> Résolu</span>
+        </div>
+      </div>
+
+    </div>
+
+
+
+</div>

@@ -1,0 +1,55 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #333; }
+
+.navbar {
+  background: #1a3c6e; color: white; padding: 0 30px;
+  display: flex; align-items: center; justify-content: space-between; height: 60px;
+  .nav-brand { font-size: 1.2rem; font-weight: 700; }
+  .nav-links { display: flex; gap: 20px; align-items: center;
+    a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500;
+        &:hover { color: white; } }
+  }
+  .btn-logout { background: #e74c3c; color: white; border: none;
+    padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+}
+
+.page-container { padding: 30px; max-width: 1100px; margin: 0 auto; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+  h2 { font-size: 1.5rem; color: #1a3c6e; }
+}
+.btn-add { background: #1a3c6e; color: white; padding: 10px 20px;
+  border-radius: 8px; text-decoration: none; font-weight: 600; }
+
+.data-table { width: 100%; border-collapse: collapse; background: white;
+  border-radius: 12px; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  th { background: #1a3c6e; color: white; padding: 14px 16px; text-align: left; }
+  td { padding: 13px 16px; border-bottom: 1px solid #f0f0f0; }
+  tr:hover td { background: #f8faff; }
+}
+.badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  &.haute, &.occupé   { background: #fde; color: #c00; }
+  &.moyenne            { background: #fff3cd; color: #856404; }
+  &.basse, &.disponible { background: #d4edda; color: #155724; }
+  &.admin              { background: #cce5ff; color: #004085; }
+  &.technicien         { background: #d4edda; color: #155724; }
+  &.employe            { background: #e2e3e5; color: #383d41; }
+}
+.actions { display: flex; gap: 8px; }
+.btn-edit   { background: #17a2b8; color: white; padding: 6px 12px; border-radius: 6px; text-decoration: none; }
+.btn-delete { background: #dc3545; color: white; padding: 6px 12px; border-radius: 6px; border: none; cursor: pointer; }
+
+.form-card { background: white; border-radius: 16px; padding: 40px;
+  max-width: 600px; margin: 30px auto; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  h2 { color: #1a3c6e; margin-bottom: 25px; }
+}
+.form-group { margin-bottom: 20px;
+  label { display: block; font-weight: 600; margin-bottom: 7px; color: #444; }
+  input, select, textarea {
+    width: 100%; padding: 11px; border: 2px solid #e0e0e0;
+    border-radius: 8px; font-size: 14px;
+    &:focus { border-color: #1a3c6e; outline: none; }
+  }
+}
+.form-actions { display: flex; gap: 12px; margin-top: 10px; }
+.btn-save   { background: #1a3c6e; color: white; padding: 12px 28px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
+.btn-cancel { background: #6c757d; color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 700; }

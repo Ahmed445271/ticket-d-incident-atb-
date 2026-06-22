@@ -1,0 +1,64 @@
+<app-navbar></app-navbar>
+<div class="page-container">
+  <div class="form-card">
+    <h2> Modifier Technicien</h2>
+    <form (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+  <label>Nom complet</label>
+  <input
+    type="text"
+    [(ngModel)]="technicien.fullname"
+    name="fullname"
+    placeholder="Modifier le nom complet"
+    required
+    pattern="^[A-Za-zÀ-ÖØ-öø-ÿ\s'-]+$"
+    #fullname="ngModel"
+  />
+
+  <span class="error" *ngIf="(fullname.errors?.['pattern']) && (fullname.dirty || submitted)">
+    Le nom complet doit contenir uniquement des lettres
+  </span>
+</div>
+
+
+     <div class="form-group">
+  <label>Email</label>
+  <input
+    type="text"
+    [(ngModel)]="technicien.email"
+    name="email"
+    placeholder="Modifier l'email"
+    required
+    pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
+    #email="ngModel"
+  />
+
+  <span class="error" *ngIf="email.errors?.['pattern'] && (email.dirty || submitted)">
+    Email invalide (ex: exemple&#64;domaine.com)
+  </span>
+</div>
+
+
+      <div class="form-group">
+        <label>Spécialité</label>
+        <input type="text" [(ngModel)]="technicien.specialite" name="specialite" required>
+      </div>
+
+
+      <div class="form-group">
+        <label>Statut</label>
+        <select [(ngModel)]="technicien.statut" name="statut">
+          <option value="disponible">Disponible</option>
+          <option value="occupe">Occupé</option>
+        </select>
+      </div>
+
+      
+      <div class="form-actions">
+        <button type="submit" class="btn-save"> Enregistrer</button>
+        <a routerLink="/techniciens" class="btn-cancel">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
